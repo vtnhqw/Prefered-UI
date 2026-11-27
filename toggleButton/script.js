@@ -1,8 +1,3 @@
-/**
- * ORIGINAL NAVBAR LANGUAGE TOGGLE - JAVASCRIPT
- * Pulls language logic directly from Drhu Homestay site-shell.js.
- */
-
 (function() {
   'use strict';
 
@@ -28,7 +23,7 @@
       // 2. Slide the glider background
       gliders.forEach((glider) => {
         if (!animate) glider.style.transition = 'none';
-        glider.style.transform = isEnglish ? 'translateY(-50%) translateX(0)' : 'translateY(-50%) translateX(48px)';
+        glider.style.transform = isEnglish ? 'translateX(0)' : 'translateX(100%)';
         if (!animate) {
           // Force layout reflow to skip animation
           glider.offsetHeight;
@@ -39,6 +34,10 @@
       // 3. Toggle visual active state classes on buttons
       enBtns.forEach((btn) => btn.classList.toggle('active', isEnglish));
       esBtns.forEach((btn) => btn.classList.toggle('active', !isEnglish));
+
+      [...enBtns, ...esBtns].forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
+      });
 
       // 4. Save state and set HTML root attributes
       document.documentElement.lang = isEnglish ? 'en' : 'es';
@@ -64,28 +63,5 @@
     updateLangUI(currentLang, false);
   }
 
-  // Helper theme toggle logic for the demo page
-  function initTheme() {
-    const themeBtn = document.querySelector('.theme-btn');
-    if (!themeBtn) return;
-
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    
-    document.documentElement.classList.toggle('dark', isDark);
-
-    themeBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const nextDark = !document.documentElement.classList.contains('dark');
-      document.documentElement.classList.toggle('dark', nextDark);
-      localStorage.setItem('theme', nextDark ? 'dark' : 'light');
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initLanguage();
-    initTheme();
-  });
-
+  document.addEventListener('DOMContentLoaded', initLanguage);
 })();

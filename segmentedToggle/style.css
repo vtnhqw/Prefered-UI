@@ -422,3 +422,14 @@ html.dark .theme-icon-moon {
     transition: none !important;
   }
 }
+
+.card-preview :is(.theme-btn,.demo-header,.showcase-card), .card-preview body::before, .card-preview body::after {
+  display: none;
+}
+html.card-preview body {
+  background: transparent;
+  padding: 0;
+}
+.card-preview .demo-wrapper {
+  transform: none;
+}

@@ -26,7 +26,7 @@
       // Find default active button element
       let activeBtn = buttons.find(b => b.getAttribute('data-tab') === activeTabId);
       if (!activeBtn) {
-        activeBtn = buttons[0];
+        activeBtn = container.closest('.card-preview') ? buttons[1] || buttons[0] : buttons[0];
         activeTabId = activeBtn.getAttribute('data-tab');
       }
 
